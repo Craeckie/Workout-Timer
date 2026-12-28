@@ -1,3 +1,16 @@
+# [2.4.1](https://github.com/Craeckie/Workout-Timer/releases/tag/v2.4.1) (2026-12-28)
+
+### 🐛 Fixes
+
+* 📥 Importing a backup with **Overwrite** now waits until the old workouts are deleted before writing the new ones, so a workout can't get lost in between.
+* ⏭️ After an import, history entries are stored in time order, so the highlighted next workout follows your latest completion.
+
+### 🔧 Under the Hood
+
+* Gradle builds no longer send Kotlin usage statistics.
+
+---
+
 # [2.4.0](https://github.com/Craeckie/Workout-Timer/releases/tag/v2.4.0) (2026-10-27)
 
 ### ✨ New Features
