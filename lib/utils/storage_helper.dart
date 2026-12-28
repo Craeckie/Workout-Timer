@@ -183,7 +183,7 @@ Future<Workout> loadWorkout({String? title, File? workoutFile}) async {
 Future<void> deleteWorkout(String title) async {
   try {
     final file = await _loadWorkoutFile(title);
-    file.delete();
+    await file.delete();
     // ignore: empty_catches
   } on Exception {}
 }

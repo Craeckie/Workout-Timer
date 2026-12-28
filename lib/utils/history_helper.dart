@@ -50,7 +50,12 @@ Future<int> addHistoryEntries(List<HistoryEntry> incoming) async {
       added++;
     }
   }
-  if (added > 0) await _writeHistory(existing);
+  if (added > 0) {
+    // Imported entries may be older than local ones, and the home page takes
+    // the last entry to pick the next workout.
+    existing.sort((a, b) => a.completedAt.compareTo(b.completedAt));
+    await _writeHistory(existing);
+  }
   return added;
 }
 
